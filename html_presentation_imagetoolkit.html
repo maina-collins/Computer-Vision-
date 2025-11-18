@@ -1,0 +1,402 @@
+# Create a standalone HTML presentation with illustrative SVG diagrams.
+html = r"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Image Filtering & Analysis Toolkit — Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{--bg:#0f1724;--slide:#0b1220;--accent:#06b6d4;--text:#e6eef6}
+    body{margin:0;font-family:Inter,Segoe UI,Arial;background:var(--bg);color:var(--text);}
+    .deck{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .slide{width:1000px;height:650px;background:linear-gradient(180deg,var(--slide),#071021);box-shadow:0 10px 40px rgba(2,6,23,0.6);border-radius:12px;padding:36px;box-sizing:border-box;position:relative}
+    h1,h2,h3{margin:0 0 12px 0;color:var(--text)}
+    p{margin:0 0 12px 0;line-height:1.45;color:#cfe9f2}
+    .nav{position:absolute;right:20px;bottom:20px;color:#9fb6bd;font-size:14px}
+    .title{display:flex;align-items:center;gap:18px}
+    .logo{width:78px;height:78px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#012;box-shadow:0 6px 18px rgba(6,182,212,0.12)}
+    .row{display:flex;gap:18px}
+    .col{flex:1}
+    .box{background:rgba(255,255,255,0.03);padding:14px;border-radius:8px}
+    pre{background:rgba(255,255,255,0.03);padding:12px;border-radius:8px;color:#dff3fb;overflow:auto}
+    /* diagram styling */
+    .diagram{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;text-align:center}
+    .center{display:flex;align-items:center;justify-content:center;height:100%}
+    /* small footer */
+    .footer{position:absolute;left:30px;bottom:18px;color:#93b9c0;font-size:13px}
+    /* keyboard hint */
+    .hint{position:absolute;left:30px;top:18px;color:#8fb7bd;font-size:13px}
+  </style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <!-- Slide 1: Title -->
+  <section class="slide" data-title="title">
+    <div class="title">
+      <div class="logo">IFT</div>
+      <div>
+        <h1>Image Filtering & Analysis Toolkit</h1>
+        <div style="color:#9fb6bd">Computer Vision — Zetech University</div>
+        <div style="margin-top:8px;color:#9fb6bd">Group 4: Collins Maina & Geoffrey Wanene</div>
+      </div>
+    </div>
+    <div style="position:absolute;right:36px;top:36px;color:#9fb6bd;text-align:right">
+      <div>Instructor: Mr. Andrew Yotui</div>
+      <div style="margin-top:6px">Date: 4th November 2025</div>
+    </div>
+    <div class="footer">Press ← and → to navigate • HTML presentation by ChatGPT</div>
+  </section>
+
+  <!-- Slide 2: Intro -->
+  <section class="slide">
+    <h2>Introduction</h2>
+    <p>This toolkit provides an interactive way to explore image filtering, noise, denoising, edge detection, anisotropic diffusion, and frequency-domain analysis.</p>
+    <div class="row" style="margin-top:18px">
+      <div class="col box">
+        <h3>Why it matters</h3>
+        <p>Filtering and analysis are foundational for tasks like object detection, medical imaging, photography enhancement, and texture analysis.</p>
+      </div>
+      <div class="col box">
+        <h3>What the toolkit does</h3>
+        <p>Apply convolution filters, simulate noisy images, compare denoisers, detect edges, and visualize frequency spectra — all interactively.</p>
+      </div>
+    </div>
+    <div class="footer">Image Filtering & Analysis Toolkit — Overview</div>
+  </section>
+
+  <!-- Slide 3: Convolution explanation -->
+  <section class="slide">
+    <h2>Image Convolution</h2>
+    <p>Convolution mixes neighborhood pixels with a kernel (small matrix). It is the basis of smoothing, sharpening, and edge detection.</p>
+    <div class="row" style="margin-top:12px">
+      <div class="col diagram">
+        <!-- simple kernel-on-pixel SVG -->
+        <svg width="420" height="300" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="300" rx="8" fill="#041423"/>
+          <!-- image grid -->
+          <g transform="translate(20,18)">
+            <!-- big image grid 7x7 -->
+            <!-- draw squares with a center highlight -->
+            <script type="application/ecmascript"><!--
+            --></script>
+            <!-- draw grid -->
+            <!-- generate manually -->
+          </g>
+          <!-- simplified diagram using rectangles -->
+          <g transform="translate(24,24)">
+            <!-- background grid -->
+            <g id="grid">
+              <!-- 7x7 grid -->
+              <!-- we'll draw as lighter/darker to indicate pattern -->
+              <!-- row loop -->
+              <!-- row 0 -->
+              <g id="cells">
+                <!-- generate cells manually -->
+                <!-- we'll hand-code a pattern -->
+              </g>
+            </g>
+          </g>
+          <!-- simple illustration text -->
+          <text x="40" y="270" fill="#9fb6bd" font-size="14">Kernel slides over the image computing weighted sums</text>
+        </svg>
+        <div style="margin-top:10px;color:#cfe9f2">Example: a 3×3 kernel applies weights to a 3×3 neighborhood.</div>
+      </div>
+      <div class="col box">
+        <h3>Math (discrete)</h3>
+        <pre>(I * K)(x,y) = Σ_m Σ_n I(x-m, y-n) K(m,n)</pre>
+        <p>Small kernels (3×3, 5×5) are common. Larger kernels = more smoothing or wider feature response.</p>
+      </div>
+    </div>
+    <div class="footer">Convolution fundamentals</div>
+  </section>
+
+  <!-- Slide 4: Gaussian Filter -->
+  <section class="slide">
+    <h2>Gaussian Filter</h2>
+    <p>Low-pass smoothing using a Gaussian kernel. Controls: sigma (spread) and kernel size.</p>
+    <div class="row" style="margin-top:14px">
+      <div class="col diagram center">
+        <!-- Gaussian curve SVG -->
+        <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="360" height="240" rx="8" fill="#041423"/>
+          <g transform="translate(20,20)">
+            <path d="M0,200 C40,140 80,100 120,70 C160,50 200,40 240,50 C280,80 320,140 360,200" stroke="#06b6d4" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="10" y="190" fill="#9fb6bd" font-size="12">Spatial domain Gaussian curve (higher σ = wider)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col box">
+        <h3>Usage</h3>
+        <p>Good for removing random noise. Too large σ → blurs edges. Typical σ: 0.5–3.</p>
+        <h3>Kernel example</h3>
+        <pre>1/16 * [[1,2,1],[2,4,2],[1,2,1]]</pre>
+      </div>
+    </div>
+    <div class="footer">Gaussian smoothing basics</div>
+  </section>
+
+  <!-- Slide 5: Laplacian Filter -->
+  <section class="slide">
+    <h2>Laplacian Filter</h2>
+    <p>Second derivative operator that highlights regions of rapid intensity change (edges).</p>
+    <div class="row" style="margin-top:14px">
+      <div class="col box">
+        <h3>Kernel (example)</h3>
+        <pre>[[0,1,0],[1,-4,1],[0,1,0]]</pre>
+        <p>Produces positive/negative responses; zero-crossings are useful to detect contours.</p>
+      </div>
+      <div class="col diagram center">
+        <!-- laplacian illustration -->
+        <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="240" rx="8" fill="#041423"/>
+          <g transform="translate(20,18)">
+            <circle cx="170" cy="100" r="60" stroke="#7c3aed" stroke-width="4" fill="none"/>
+            <line x1="110" y1="100" x2="230" y2="100" stroke="#06b6d4" stroke-width="2"/>
+            <text x="10" y="200" fill="#9fb6bd" font-size="12">Laplacian highlights edges where curvature changes</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="footer">Second derivative-based edge detection</div>
+  </section>
+
+  <!-- Slide 6: Gabor Filter -->
+  <section class="slide">
+    <h2>Gabor Filter</h2>
+    <p>Orientation- and frequency-selective filter: useful for texture and pattern detection.</p>
+    <div class="row" style="margin-top:14px">
+      <div class="col diagram center">
+        <!-- Gabor pattern SVG -->
+        <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="240" rx="8" fill="#041423"/>
+          <g transform="translate(20,20)">
+            <!-- draw parallel stripes -->
+            <g stroke="#06b6d4" stroke-width="6" stroke-linecap="round">
+              <line x1="0" y1="20" x2="320" y2="20" />
+              <line x1="0" y1="60" x2="320" y2="60" />
+              <line x1="0" y1="100" x2="320" y2="100" />
+              <line x1="0" y1="140" x2="320" y2="140" />
+            </g>
+            <text x="6" y="210" fill="#9fb6bd" font-size="12">Gabor responds to specific orientation & wavelength</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col box">
+        <h3>Parameters</h3>
+        <p><strong>θ</strong>: orientation, <strong>λ</strong>: wavelength (frequency), <strong>σ</strong>: envelope.</p>
+        <h3>Applications</h3>
+        <p>Texture analysis, fingerprint & facial feature extraction.</p>
+      </div>
+    </div>
+    <div class="footer">Gabor: oriented band-pass filter</div>
+  </section>
+
+  <!-- Slide 7: Noise Models -->
+  <section class="slide">
+    <h2>Noise Models</h2>
+    <p>Common noise types: Gaussian (additive), Salt-and-Pepper (impulse), Poisson (shot noise).</p>
+    <div class="row" style="margin-top:12px">
+      <div class="col box">
+        <h3>Gaussian noise</h3>
+        <p>Adds zero-mean normal noise. Visible as grain.</p>
+      </div>
+      <div class="col box">
+        <h3>Salt & Pepper</h3>
+        <p>Random black and white pixels. Use median filter to remove.</p>
+      </div>
+      <div class="col box">
+        <h3>Poisson</h3>
+        <p>Intensity-dependent noise (photon counting). Common in low-light.</p>
+      </div>
+    </div>
+    <div class="footer">Noise types overview</div>
+  </section>
+
+  <!-- Slide 8: Denoising Techniques -->
+  <section class="slide">
+    <h2>Denoising Techniques</h2>
+    <div class="row" style="margin-top:12px">
+      <div class="col box">
+        <h3>Median Filter</h3>
+        <p>Good for salt-and-pepper noise; replaces pixel with median of neighbors.</p>
+      </div>
+      <div class="col box">
+        <h3>Gaussian/Bilateral</h3>
+        <p>Gaussian smooths; bilateral preserves edges by weighting by intensity similarity.</p>
+      </div>
+      <div class="col box">
+        <h3>Non-local Means</h3>
+        <p>Searches similar patches in image; excellent detail preservation, but slow.</p>
+      </div>
+    </div>
+    <div style="margin-top:14px" class="diagram center">
+      <!-- small illustrative comparison bar -->
+      <svg width="720" height="140" viewBox="0 0 720 140" xmlns="http://www.w3.org/2000/svg">
+        <rect width="720" height="140" rx="8" fill="#041423"/>
+        <text x="18" y="28" fill="#9fb6bd">Noisy → Median → Gaussian → NL-Means (quality ↑)</text>
+        <rect x="18" y="50" width="160" height="56" fill="#2a3944" stroke="#064a52"/>
+        <rect x="198" y="50" width="160" height="56" fill="#2a3944" stroke="#3d5a7a"/>
+        <rect x="378" y="50" width="160" height="56" fill="#2a3944" stroke="#7c3aed"/>
+        <text x="30" y="85" fill="#9fb6bd">Noisy</text><text x="210" y="85" fill="#9fb6bd">Median</text><text x="390" y="85" fill="#9fb6bd">Gaussian</text>
+        <text x="570" y="85" fill="#9fb6bd">NL-Means</text>
+      </svg>
+    </div>
+    <div class="footer">Denoising methods comparison</div>
+  </section>
+
+  <!-- Slide 9: Edge Detection -->
+  <section class="slide">
+    <h2>Edge Detection</h2>
+    <p>Detect object boundaries using gradients (Sobel/Prewitt) or second derivatives (Laplacian).</p>
+    <div class="row" style="margin-top:12px">
+      <div class="col box">
+        <h3>Sobel</h3>
+        <p>Computes Gx and Gy; combine to get magnitude and direction.</p>
+      </div>
+      <div class="col box">
+        <h3>Laplacian</h3>
+        <p>Detects zero-crossings; often used with smoothing (LoG).</p>
+      </div>
+    </div>
+    <div style="margin-top:12px" class="diagram center">
+      <svg width="540" height="160" viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg">
+        <rect width="540" height="160" rx="8" fill="#041423"/>
+        <text x="16" y="26" fill="#9fb6bd">Gradient magnitude highlights strong edges</text>
+        <!-- simple gradient illustration -->
+        <rect x="30" y="50" width="220" height="80" fill="url(#g1)"/>
+        <rect x="290" y="50" width="220" height="80" fill="url(#g2)"/>
+        <defs>
+          <linearGradient id="g1"><stop offset="0" stop-color="#0b2230"/><stop offset="1" stop-color="#0b5a6d"/></linearGradient>
+          <linearGradient id="g2"><stop offset="0" stop-color="#07202d"/><stop offset="1" stop-color="#064a52"/></linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="footer">Edge detection examples</div>
+  </section>
+
+  <!-- Slide 10: Anisotropic Diffusion -->
+  <section class="slide">
+    <h2>Anisotropic Diffusion</h2>
+    <p>Smooths regions while preserving edges using an iterative PDE-based method (Perona–Malik).</p>
+    <div class="row" style="margin-top:12px">
+      <div class="col box">
+        <h3>How it works</h3>
+        <p>Diffusion coefficient reduces near large gradients so edges are preserved; repeat iteratively.</p>
+      </div>
+      <div class="col diagram center">
+        <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="240" rx="8" fill="#041423"/>
+          <g transform="translate(20,20)">
+            <text x="2" y="24" fill="#9fb6bd">Before → After (edges preserved)</text>
+            <rect x="10" y="40" width="150" height="130" fill="#24313a" rx="6"/>
+            <rect x="200" y="40" width="150" height="130" fill="#1b2a30" rx="6"/>
+            <text x="28" y="120" fill="#9fb6bd">Noisy</text>
+            <text x="218" y="120" fill="#9fb6bd">Diffused</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="footer">Edge-preserving smoothing</div>
+  </section>
+
+  <!-- Slide 11: Frequency Domain -->
+  <section class="slide">
+    <h2>Frequency Domain Analysis (FFT)</h2>
+    <p>Transforms image into frequencies. Low freq = smooth areas; high freq = edges & noise.</p>
+    <div class="row" style="margin-top:12px">
+      <div class="col diagram center">
+        <svg width="360" height="240" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="240" rx="8" fill="#041423"/>
+          <g transform="translate(20,20)">
+            <!-- concentric rings to show frequency magnitude -->
+            <circle cx="160" cy="100" r="60" stroke="#06b6d4" stroke-width="6" fill="none"/>
+            <circle cx="160" cy="100" r="96" stroke="#7c3aed" stroke-width="3" fill="none"/>
+            <text x="8" y="200" fill="#9fb6bd" font-size="12">Magnitude spectrum (log-scaled)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col box">
+        <h3>Filtering in frequency</h3>
+        <p>Multiply FFT by a mask (low-pass/high-pass) then inverse FFT to reconstruct filtered image.</p>
+      </div>
+    </div>
+    <div class="footer">FFT and spectral filtering</div>
+  </section>
+
+  <!-- Slide 12: Implementation & UI -->
+  <section class="slide">
+    <h2>Implementation & UI</h2>
+    <p>The toolkit is built in Python using Streamlit (front-end) and OpenCV/NumPy (processing). It offers sliders and dropdowns for parameters.</p>
+    <div class="row" style="margin-top:12px">
+      <div class="col box">
+        <h3>Modules</h3>
+        <p>img_toolkit/filters.py, noise.py, denoise.py, edges.py, diffusion.py, freq.py</p>
+      </div>
+      <div class="col box">
+        <h3>Run</h3>
+        <pre>pip install -r requirements.txt
+streamlit run app.py</pre>
+      </div>
+    </div>
+    <div class="footer">Streamlit app overview</div>
+  </section>
+
+  <!-- Slide 13: Results & Observations -->
+  <section class="slide">
+    <h2>Results & Observations</h2>
+    <p>Gaussian & median filters remove noise; anisotropic diffusion preserves edges; NL-Means gives the best visual denoising at the cost of speed.</p>
+    <div class="row" style="margin-top:12px">
+      <div class="col box">
+        <h3>Quantitative</h3>
+        <p>Use PSNR and SSIM to compare methods; higher values indicate closer to original.</p>
+      </div>
+      <div class="col box">
+        <h3>Qualitative</h3>
+        <p>Show side-by-side images and spectral plots in the Streamlit app during demo.</p>
+      </div>
+    </div>
+    <div class="footer">Key takeaways</div>
+  </section>
+
+  <!-- Slide 14: Conclusion & Future Work -->
+  <section class="slide">
+    <h2>Conclusion & Future Work</h2>
+    <p>The toolkit is a practical educational tool. Future work: real-time camera input, deep-learning denoisers, GPU acceleration, and color support.</p>
+    <div class="footer">Thank you — Questions?</div>
+  </section>
+</div>
+
+<script>
+// Simple slide navigation
+const slides = Array.from(document.querySelectorAll('.slide'));
+let index = 0;
+function show(i){
+  slides.forEach((s, idx)=>{
+    s.style.display = idx===i ? 'block' : 'none';
+  });
+  // update title maybe
+  document.title = slides[i].dataset.title || 'Slide ' + (i+1);
+}
+show(index);
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'ArrowRight' || e.key === 'PageDown'){
+    index = Math.min(slides.length-1, index+1); show(index);
+  } else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){
+    index = Math.max(0, index-1); show(index);
+  }
+});
+// click to next
+document.getElementById('deck').addEventListener('click', (e)=>{
+  if(e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON'){
+    index = Math.min(slides.length-1, index+1); show(index);
+  }
+});
+</script>
+</body>
+</html>
+"""
+path = "/mnt/data/image_filtering_presentation.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+path
+

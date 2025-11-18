@@ -1,0 +1,42 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter and Streamlit
+.ipynb_checkpoints
+.streamlit/
+.streamlit/cache/
+.streamlit/config.toml
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# macOS and Windows system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build or distribution folders
+build/
+dist/
+*.egg-info/
+
+# Test/coverage files
+htmlcov/
+.tox/
+.coverage
+.pytest_cache/

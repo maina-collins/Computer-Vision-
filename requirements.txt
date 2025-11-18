@@ -1,0 +1,8 @@
+streamlit run app.py
+numpy
+scipy
+opencv-python
+scikit-image
+matplotlib
+streamlit
+tqdm
